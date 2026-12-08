@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name		Canonicalize images addresses
 // @namespace	https://arasteh.studio/get-big-images/
-// @version		1.039
+// @version		1.040
 // @description	Load images in the highest resolution available.
 // @author		@ebraminio @arasteh
 // @downloadURL	https://raw.githubusercontent.com/Arasteh/getbigimages/refs/heads/main/script.js
@@ -126,6 +126,7 @@
 // @match		https://static.esam.ir/*
 // @match		https://static.digiato.com/*
 // @match		https://upload.wikimedia.org/*
+// @match		https://thumb.wikimedia.org/*
 // @match		https://media.wired.com/*
 // @match		https://media.cnn.com/*
 // @match		https://megaphone.imgix.net/*
@@ -305,6 +306,11 @@
 					return url.toString();
 				}
 				return url.href.replace(/thumb\//, '').replace(/\/\d+px-.+$/, '')
+			case 'thumb.wikimedia.org':
+				return url.href
+					.replace('thumb.wikimedia.org', 'upload.wikimedia.org')
+					.replace('/thumb/', '/')
+					.replace(/\/\d+px-.+$/, '');
 			case 'ids.si.edu':
 				return url.href.replace(/max=\d+|max_h=\d+/, '')
 			case 'render.myfonts.net':
